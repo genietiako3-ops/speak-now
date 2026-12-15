@@ -1,4 +1,4 @@
-# SPEAK NOW v2.1 — MVP CONNECTÉ
+# SPEAK NOW v2.3 — MVP CONNECTÉ
 
 Version indépendante et refondue. Elle ajoute une vraie couche serveur aux principales fonctions du MVP :
 - comptes / connexion JWT
@@ -53,3 +53,12 @@ L'API doit écouter sur `http://localhost:3000`.
 Ouvre `frontend/index.html`, indique `http://localhost:3000`, puis clique sur **Tester le serveur**.
 
 Si tu obtiens « Serveur connecté », le frontend communique bien avec l'API.
+
+## SPEAK NOW v2.5 — modèle Freemium
+- Chaque nouveau compte démarre avec l'offre `free`.
+- FREE : jusqu'à 4 langues actives et 3 corrections SPEAK AI par jour.
+- PREMIUM : corrections SPEAK AI sans limite (pour les comptes activés Premium).
+- La page « Offres » affiche les deux formules et permet d'enregistrer une demande Premium.
+- Les demandes sont stockées dans `premium_requests` avec le statut `pending`.
+
+**Important :** cette version prépare le Freemium, mais n'encaisse pas encore de paiement. Le bouton « Demander Premium » enregistre une demande uniquement. L'activation effective d'un abonnement payant et le paiement sécurisé devront être reliés à un prestataire de paiement avant toute commercialisation. Ne considère pas une demande comme un abonnement payé.
