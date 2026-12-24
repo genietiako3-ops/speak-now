@@ -1,8 +1,10 @@
 require('dotenv').config();
-const express=require('express'), cors=require('cors'), bcrypt=require('bcryptjs'), jwt=require('jsonwebtoken'), {Pool}=require('pg');
+const express=require('express'), cors=require('cors'), bcrypt=require('bcryptjs'), jwt=require('jsonwebtoken'), {Pool}=require('pg'), path=require('path');
 const app=express();
 app.use(cors({origin:process.env.CORS_ORIGIN||true}));
 app.use(express.json({limit:'1mb'}));
+app.use(express.static(path.join(__dirname,'public')));
+app.get('/',(_q,s)=>s.sendFile(path.join(__dirname,'public','index.html')));
 const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_SSL==='true'?{rejectUnauthorized:false}:undefined});
 const secret=process.env.JWT_SECRET;
 const clean=v=>String(v??'').trim();
